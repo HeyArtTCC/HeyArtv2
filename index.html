@@ -1,0 +1,342 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HeyArt - Compartilhe sua Arte</title>
+    <link href="style.css" rel="stylesheet" type="text/css" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Botão de Acessibilidade -->
+    <div class="accessibility-btn" id="accessibilityBtn">
+        <i class="fas fa-hand-paper"></i>
+    </div>
+
+    <!-- Menu de Acessibilidade -->
+    <div class="accessibility-menu" id="accessibilityMenu">
+        <div class="accessibility-option" id="themeToggle">
+            <i class="fas fa-moon"></i>
+            <span>Modo Escuro</span>
+        </div>
+        <div class="accessibility-option" id="fontIncrease">
+            <i class="fas fa-plus"></i>
+            <span>Aumentar Fonte</span>
+        </div>
+        <div class="accessibility-option" id="fontDecrease">
+            <i class="fas fa-minus"></i>
+            <span>Diminuir Fonte</span>
+        </div>
+    </div>
+
+    <!-- Tela de Login/Cadastro -->
+    <div class="auth-container" id="authContainer">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1>HeyArt</h1>
+                <p>Compartilhe sua arte com o mundo</p>
+            </div>
+            
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-tab="login">Login</button>
+                <button class="auth-tab" data-tab="register">Cadastro</button>
+            </div>
+
+            <!-- Formulário de Login -->
+            <form class="auth-form" id="loginForm">
+                <div class="input-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" placeholder="Email" id="loginEmail" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" placeholder="Senha" id="loginPassword" required>
+                </div>
+                <button type="submit" class="auth-btn">Entrar</button>
+            </form>
+
+            <!-- Formulário de Cadastro -->
+            <form class="auth-form hidden" id="registerForm">
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" placeholder="Nome" id="registerName" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" placeholder="Email" id="registerEmail" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" placeholder="Senha" id="registerPassword" required>
+                </div>
+                <button type="submit" class="auth-btn">Criar Conta</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- App Principal -->
+    <div class="app-container hidden" id="appContainer">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="https://via.placeholder.com/120x40/4ade80/ffffff?text=LOGO" alt="Logo" class="logo-img" id="logoImg">
+                </div>
+                
+                <!-- Barra de Pesquisa -->
+                <div class="search-container">
+                    <input type="text" placeholder="Pesquisar artes..." class="search-input" id="searchInput">
+                    <i class="fas fa-search search-icon"></i>
+                </div>
+                
+                <!-- Ícones da Interface -->
+                <nav class="nav-icons">
+                    <button class="icon-btn home-btn" data-page="feed" title="Home">
+                        <i class="fas fa-home"></i>
+                    </button>
+                    <button class="icon-btn add-btn" data-page="create" title="Nova Postagem">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                    <button class="icon-btn category-btn" id="categoryToggle" title="Categorias">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <button class="icon-btn lessons-btn" data-page="lessons" title="Aulas">
+                        <i class="fas fa-graduation-cap"></i>
+                    </button>
+                    <button class="icon-btn profile-btn" data-page="profile" title="Perfil">
+                        <img src="https://via.placeholder.com/30" alt="Avatar" class="nav-avatar" id="headerAvatar">
+                    </button>
+                </nav>
+            </div>
+            
+            <!-- Menu de Categorias (dropdown) -->
+            <div class="categories-dropdown" id="categoriesDropdown">
+                <div class="categories-content">
+                    <button class="category-tag active" data-category="">Tudo</button>
+                    <button class="category-tag" data-category="surrealismo">Surrealismo</button>
+                    <button class="category-tag" data-category="anime-manga">Anime-Mangá</button>
+                    <button class="category-tag" data-category="cartoon">Cartoon</button>
+                    <button class="category-tag" data-category="expressionismo">Expressionismo</button>
+                    <button class="category-tag" data-category="pixel-art">Pixel Art</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Páginas -->
+        <!-- Feed -->
+        <div class="page active" id="feedPage">
+            <div class="page-header">
+                <h2>Feed de Arte</h2>
+            </div>
+            
+            <div class="posts-netflix-container" id="postsNetflixContainer">
+                <div class="posts-horizontal-scroll" id="postsHorizontalScroll">
+                    <div class="empty-feed">
+                        <i class="fas fa-palette"></i>
+                        <h3>Nenhuma postagem ainda</h3>
+                        <p>Seja o primeiro a compartilhar sua arte!</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="posts-vertical-container" id="postsVerticalContainer">
+                <div class="posts-grid" id="postsGrid">
+                </div>
+                <button class="load-more-btn hidden" id="loadMoreBtn">
+                    <i class="fas fa-plus"></i>
+                    Ver Mais
+                </button>
+            </div>
+        </div>
+
+        <!-- Criar Postagem -->
+        <div class="page" id="createPage">
+            <div class="page-header">
+                <h2>Nova Postagem</h2>
+            </div>
+            
+            <form class="create-form" id="createForm">
+                <div class="input-group">
+                    <label>Título</label>
+                    <input type="text" placeholder="Título da sua arte" id="postTitle" required>
+                </div>
+                
+                <div class="input-group">
+                    <label>Categoria</label>
+                    <select id="postCategory" required>
+                        <option value="">Selecione uma categoria</option>
+                        <option value="surrealismo">Surrealismo</option>
+                        <option value="anime-manga">Anime-Mangá</option>
+                        <option value="cartoon">Cartoon</option>
+                        <option value="expressionismo">Expressionismo</option>
+                        <option value="pixel-art">Pixel Art</option>
+                    </select>
+                </div>
+                
+                <div class="input-group">
+                    <label>Formato</label>
+                    <div class="format-options">
+                        <label class="radio-option">
+                            <input type="radio" name="format" value="imagem" checked>
+                            <span>Imagem</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="format" value="pdf">
+                            <span>PDF</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <label>Arquivo (Imagem ou PDF)</label>
+                    <div class="file-upload-container">
+                        <input type="file" id="postFile" accept="image/*,.pdf" class="file-input">
+                        <label for="postFile" class="file-upload-label">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <span>Escolher arquivo</span>
+                        </label>
+                        <div class="file-preview" id="filePreview"></div>
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <label>Descrição</label>
+                    <textarea placeholder="Conte sobre sua arte..." id="postDescription" rows="4"></textarea>
+                </div>
+                
+                <button type="submit" class="create-btn">
+                    <i class="fas fa-paper-plane"></i>
+                    Publicar
+                </button>
+            </form>
+        </div>
+
+        <!-- Aulas -->
+        <div class="page" id="lessonsPage">
+            <div class="page-header">
+                <h2>Aulas Disponíveis</h2>
+            </div>
+            
+            <div class="lessons-type-selector">
+                <button class="lesson-type-btn active" data-type="videos">
+                    <i class="fas fa-play"></i>
+                    Vídeo Aulas
+                </button>
+                <button class="lesson-type-btn" data-type="pdfs">
+                    <i class="fas fa-file-pdf"></i>
+                    Material PDF
+                </button>
+            </div>
+            
+            <div class="lessons-container">
+                <div class="lessons-section" id="videosSection">
+                    <div class="empty-lessons">
+                        <i class="fas fa-play-circle"></i>
+                        <h3>Nenhuma vídeo aula disponível</h3>
+                        <p>Em breve teremos conteúdo disponível!</p>
+                    </div>
+                </div>
+                
+                <div class="lessons-section hidden" id="pdfsSection">
+                    <div class="empty-lessons">
+                        <i class="fas fa-file-pdf"></i>
+                        <h3>Nenhum material PDF disponível</h3>
+                        <p>Em breve teremos conteúdo disponível!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Perfil -->
+        <div class="page" id="profilePage">
+            <div class="page-header">
+                <h2>Meu Perfil</h2>
+            </div>
+            
+            <div class="profile-content">
+                <div class="profile-avatar-section">
+                    <div class="avatar-container">
+                        <img src="https://via.placeholder.com/120" alt="Avatar" class="profile-avatar" id="profileAvatar">
+                        <button class="change-avatar-btn" id="changeAvatarBtn">
+                            <i class="fas fa-camera"></i>
+                        </button>
+                    </div>
+                    <h3 id="profileName">Nome do Usuário</h3>
+                </div>
+                
+                <form class="profile-form" id="profileForm">
+                    <div class="input-group">
+                        <label>Nome</label>
+                        <input type="text" id="profileNameInput" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>Email</label>
+                        <input type="email" id="profileEmailInput" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>Nova Senha (deixe em branco para manter)</label>
+                        <input type="password" id="profilePasswordInput">
+                    </div>
+                    
+                    <button type="submit" class="save-btn">
+                        <i class="fas fa-save"></i>
+                        Salvar Alterações
+                    </button>
+                </form>
+                
+                <div class="profile-actions">
+                    <button type="button" class="logout-profile-btn" id="logoutProfileBtn">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Sair da Conta
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>HeyArt</h3>
+                <p>Compartilhe sua arte com o mundo</p>
+            </div>
+            <div class="footer-section">
+                <h4>Links</h4>
+                <ul>
+                    <li><a href="#" onclick="switchPage('feed')">Home</a></li>
+                    <li><a href="#" onclick="switchPage('create')">Criar</a></li>
+                    <li><a href="#" onclick="switchPage('lessons')">Aulas</a></li>
+                    <li><a href="#" onclick="switchPage('profile')">Perfil</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contato</h4>
+                <p>contato@heyart.com</p>
+                <p>© 2024 HeyArt. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bolinhas Coloridas -->
+    <div class="color-bubbles">
+        <div class="color-bubble" data-color="#ff6b6b" style="background: #ff6b6b;"></div>
+        <div class="color-bubble" data-color="#4ecdc4" style="background: #4ecdc4;"></div>
+        <div class="color-bubble" data-color="#45b7d1" style="background: #45b7d1;"></div>
+        <div class="color-bubble" data-color="#f9ca24" style="background: #f9ca24;"></div>
+        <div class="color-bubble" data-color="#f0932b" style="background: #f0932b;"></div>
+        <div class="color-bubble" data-color="#eb4d4b" style="background: #eb4d4b;"></div>
+        <div class="color-bubble" data-color="#6c5ce7" style="background: #6c5ce7;"></div>
+        <div class="color-bubble" data-color="#a29bfe" style="background: #a29bfe;"></div>
+        <div class="color-bubble white-bubble" data-color="white" style="background: white; border: 2px solid #ddd;"></div>
+    </div>
+
+    <!-- Canvas para fumaça -->
+    <canvas id="smokeCanvas"></canvas>
+
+    <script src="script.js"></script>
+</body>
+</html>
